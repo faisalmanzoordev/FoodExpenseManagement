@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="AdminBootstrap/AdminBootstrap.csproj" Id="d1bf4ad2-e1d9-4840-9293-408fa20af6e4" />
+  <Project Path="FoodExpenseManagement.API/FoodExpenseManagement.API.csproj" />
+  <Project Path="FoodExpenseManagement.Application/FoodExpenseManagement.Application.csproj" />
+  <Project Path="FoodExpenseManagement.Domain/FoodExpenseManagement.Domain.csproj" />
+  <Project Path="FoodExpenseManagement.Infrastructure/FoodExpenseManagement.Infrastructure.csproj" />
+</Solution>

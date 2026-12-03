@@ -1,0 +1,6 @@
+@FoodExpenseManagement.API_HostAddress = http://localhost:5036
+
+GET {{FoodExpenseManagement.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

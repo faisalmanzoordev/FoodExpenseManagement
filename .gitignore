@@ -1,0 +1,38 @@
+
+# .NET
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.suo
+*.cache
+
+# User secrets and sensitive configuration
+appsettings.Development.json
+appsettings.*.json
+!appsettings.json
+secrets.json
+
+# Frontend - Node.js / Next.js
+node_modules/
+.next/
+out/
+dist/
+coverage/
+.npm/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
