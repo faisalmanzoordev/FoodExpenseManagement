@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using FoodExpenseManagement.Application.Interfaces;
 using FoodExpenseManagement.Domain.Entities;
 using FoodExpenseManagement.Infrastructure.Persistence;
@@ -30,6 +30,15 @@ public static class DependencyInjection
         services.AddScoped<IUserManagementService, UserManagementService>();
         services.AddScoped<IMemberManagementService, MemberManagementService>();
         services.AddScoped<IAccountingPeriodManagementService, AccountingPeriodManagementService>();
+        services.AddScoped<IDailyExpenseManagementService, DailyExpenseManagementService>();
+        services.AddScoped<IContributionManagementService, ContributionManagementService>();
+        services.AddScoped<IHolidayManagementService, HolidayManagementService>();
+        services.AddScoped<IPeriodAdjustmentManagementService, PeriodAdjustmentManagementService>();
+        services.AddScoped<IAccountingCalculationService, AccountingCalculationService>();
+        services.AddScoped<ISettlementManagementService, SettlementManagementService>();
+        services.AddScoped<IReportsService, ReportsService>();
+        services.AddScoped<IDashboardService, DashboardService>();
+
         return services;
     }
 }

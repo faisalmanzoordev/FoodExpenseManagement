@@ -1,3 +1,5 @@
+using System.Globalization;
+using System.Threading.RateLimiting;
 using FoodExpenseManagement.API.Endpoints;
 using FoodExpenseManagement.API.Security;
 using FoodExpenseManagement.Infrastructure;
@@ -6,26 +8,10 @@ using FoodExpenseManagement.Infrastructure.Security;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
-using Microsoft.OpenApi;
-using System.Globalization;
-using System.Threading.RateLimiting;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen(options =>
-{
-    options.AddSecurityDefinition(
-        JwtBearerDefaults.AuthenticationScheme,
-        new OpenApiSecurityScheme
-        {
-            Type = SecuritySchemeType.Http,
-            Scheme = "bearer",
-            BearerFormat = "JWT",
-            Description = "Paste the raw JWT access token. Swagger UI sends it as an Authorization: Bearer token."
-        });
-
-    options.OperationFilter<JwtBearerSecurityRequirementsOperationFilter>();
-});
+builder.Services.AddSwaggerGen();
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
     ?? throw new InvalidOperationException(
@@ -186,6 +172,12 @@ app.UseAuthorization();
 app.MapAuthenticationEndpoints();
 app.MapUserEndpoints();
 app.MapMemberEndpoints();
+app.MapAccountingPeriodEndpoints();
+app.MapDailyExpenseEndpoints();
+app.MapContributionEndpoints();
+app.MapHolidayEndpoints();
+app.MapPeriodAdjustmentEndpoints();
+app.MapAccountingCalculationEndpoints();
 
 app.MapGet(
         "/api/database/connectivity",
@@ -208,8 +200,6 @@ if (app.Environment.IsDevelopment())
             "/api/authorization-checks/member",
             () => Results.Ok(new { authorized = true }))
         .RequireAuthorization(AuthorizationPolicies.MemberOnly);
-
-    app.MapAccountingPeriodEndpoints();
 }
 
 app.Run();
