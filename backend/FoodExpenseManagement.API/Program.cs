@@ -178,6 +178,9 @@ app.MapContributionEndpoints();
 app.MapHolidayEndpoints();
 app.MapPeriodAdjustmentEndpoints();
 app.MapAccountingCalculationEndpoints();
+app.MapSettlementEndpoints();
+app.MapReportsEndpoints();
+app.MapDashboardEndpoints();
 
 app.MapGet(
         "/api/database/connectivity",
